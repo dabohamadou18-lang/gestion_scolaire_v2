@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestion Scolaire V2{% endblock %}</title>
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <meta name="theme-color" content="#0d6efd">
+    <link rel="icon" href="{% static 'icon-192.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'icon-192.png' %}">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        .nav {
+            background: #0d6efd;
+            padding: 12px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            background: rgba(255,255,255,0.12);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 15px auto;
+            background: white;
+            padding: 16px;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.08);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0d6efd;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-danger { background: #dc3545; }
+        .btn-secondary { background: #6c757d; }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .search { margin-bottom: 16px; }
+
+        .actions a {
+            display: inline-block;
+            margin: 4px 6px 4px 0;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            min-width: 600px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f9;
+        }
+
+        .pagination {
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .muted { color: #666; }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 14px;
+            }
+
+            .nav {
+                justify-content: flex-start;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .nav a {
+                font-size: 13px;
+                padding: 8px 10px;
+            }
+
+            h1 { font-size: 22px; }
+            h2 { font-size: 18px; }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+                margin-bottom: 8px;
+            }
+
+            .actions a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'liste_classes' %}">Classes</a>
+        <a href="{% url 'liste_matieres' %}">Matières</a>
+        <a href="{% url 'liste_enseignants' %}">Enseignants</a>
+        <a href="{% url 'liste_parents' %}">Parents</a>
+        <a href="{% url 'liste_eleves' %}">Élèves</a>
+        <a href="{% url 'liste_notes' %}">Notes</a>
+        <a href="{% url 'liste_absences' %}">Absences</a>
+        <a href="{% url 'liste_bulletins' %}">Bulletins</a>
+         <a href="{% url 'tableau_honneur' %}">Tableau d'honneur</a>
+        <a href="{% url 'logout' %}">Déconnexion</a>
+    </div>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

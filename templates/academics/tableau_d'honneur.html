@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">🏆 Tableau d’honneur</h3>
+        </div>
+
+        <div class="card-body">
+            {% if bulletins %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Rang</th>
+                                <th>Élève</th>
+                                <th>Trimestre</th>
+                                <th>Moyenne</th>
+                                <th>Mention</th>
+                                <th>Distinction</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for bulletin in bulletins %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ bulletin.eleve }}</td>
+                                <td>{{ bulletin.get_trimestre_display }}</td>
+                                <td>
+                                    <span class="badge bg-primary fs-6">
+                                        {{ bulletin.moyenne_generale }}/20
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if bulletin.moyenne_generale >= 17 %}
+                                        <span class="badge bg-success">Fé</span>
+                                    {% elif bulletin.moyenne_generale >= 14 %}
+                                        <span class="badge bg-info text-dark">Admis au tableau d’honneur</span>
+                                    {% elif bulletin.moyenne_generale >= 12 %}
+                                        <span class="badge bg-warning text-dark">Encouragement</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Peut mieux faire</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{bulletin.distinction}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-warning">
+                    Aucun élève n’a une moyenne supérieure ou égale à 12.
+                </div>
+            {% endif %}
+
+            <a href="/" class="btn btn-secondary mt-3">← Retour</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

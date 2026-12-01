@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ titre }}</h1>
+
+<form method="get" class="search">
+    <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Rechercher...">
+    <button class="btn" type="submit">Rechercher</button>
+</form>
+
+<p>
+    <a class="btn" href="{% url add_url %}">Ajouter</a>
+</p>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Élément</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>
+                    {% if titre == "Bulletins" %}
+                        <a href="{% url 'detail_bulletin' item.pk %}">{{ item }}</a>
+                    {% else %}
+                        {{ item }}
+                    {% endif %}
+                </td>
+                <td class="actions">
+                    <a class="btn btn-secondary" href="{% url edit_url item.pk %}">Modifier</a>
+                    <a class="btn btn-danger" href="{% url delete_url item.pk %}">Supprimer</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">Aucun élément.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination">
+    {% if items.has_previous %}
+        <a class="btn btn-secondary" href="?q={{ q }}&page={{ items.previous_page_number }}">Précédent</a>
+    {% endif %}
+
+    <span>Page {{ items.number }} / {{ items.paginator.num_pages }}</span>
+
+    {% if items.has_next %}
+        <a class="btn btn-secondary" href="?q={{ q }}&page={{ items.next_page_number }}">Suivant</a>
+    {% endif %}
+</div>
+{% endblock %}

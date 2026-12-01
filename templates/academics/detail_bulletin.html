@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Détail du bulletin</h1>
+<p><strong>Élève :</strong> {{ bulletin.eleve }}</p>
+<p><strong>Trimestre :</strong> {{ bulletin.get_trimestre_display }}</p>
+<p><strong>Moyenne générale :</strong> {{ bulletin.moyenne_generale }}/20</p>
+<p><strong>Appréciation :</strong> {{ bulletin.appreciation }}</p>
+{% if bulletin.moyenne_generale >= 17 %}
+<p><strong>Distinction:</strong> Tableau d'honneur + Félicitations du jury</p>
+{% elif bulletin.moyenne_generale >= 14 %}
+<p><strong>Distinction:</strong> Tableau d'honneur + Encouragement du jury</p>
+{% elif bulletin.moyenne_generale >= 12 %}
+<p><strong>Distinction:</strong> Tableau d'honneur </p>
+{% elif bulletin.moyenne_generale < 12 %}
+<p><strong>Distinction:</strong> Peut mieu faire </p>
+{% else %}
+<p><strong>Distinction:</strong> "" </p>
+{% endif %}
+<h2>Notes</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Matière</th>
+            <th>Coefficient</th>
+            <th>Note</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for note in notes %}
+        <tr>
+            <td>{{ note.matiere.nom }}</td>
+            <td>{{ note.matiere.coefficient }}</td>
+            <td>{{ note.valeur }}/20</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">Aucune note pour ce trimestre.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p style="margin-top:16px;"><a href="{% url 'liste_bulletins' %}" class="btn btn-secondary">Retour</a></p>
+{% endblock %}

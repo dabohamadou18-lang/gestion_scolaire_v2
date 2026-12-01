@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin{% endblock %}
+{% block content %}
+<h1>Tableau de bord administrateur</h1>
+<div class="cards">
+    <div class="card"><strong>Classes</strong><br>{{ nb_classes }}</div>
+    <div class="card"><strong>Élèves</strong><br>{{ nb_eleves }}</div>
+    <div class="card"><strong>Enseignants</strong><br>{{ nb_enseignants }}</div>
+    <div class="card"><strong>Parents</strong><br>{{ nb_parents }}</div>
+    <div class="card"><strong>Matières</strong><br>{{ nb_matieres }}</div>
+    <div class="card"><strong>Notes</strong><br>{{ nb_notes }}</div>
+    <div class="card"><strong>Absences</strong><br>{{ nb_absences }}</div>
+    <div class="card"><strong>Bulletins</strong><br>{{ nb_bulletins }}</div>
+    <div class="card"><strong>Tableau_honneur</strong><br>{{ nb_tableau_honneur }}</div>
+</div>
+{% endblock %}

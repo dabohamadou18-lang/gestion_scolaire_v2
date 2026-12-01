@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Parent{% endblock %}
+{% block content %}
+<h1>Tableau de bord parent</h1>
+<p class="muted">Vous pouvez consulter les bulletins et les absences.</p>
+<div class="cards">
+    <div class="card"><strong>Absences</strong><br>{{ nb_absences }}</div>
+    <div class="card"><strong>Bulletins</strong><br>{{ nb_bulletins }}</div>
+</div>
+{% endblock %}

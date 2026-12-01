@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Enseignant{% endblock %}
+{% block content %}
+<h1>Tableau de bord enseignant</h1>
+<div class="cards">
+    <div class="card"><strong>Classes</strong><br>{{ nb_classes }}</div>
+    <div class="card"><strong>Élèves</strong><br>{{ nb_eleves }}</div>
+    <div class="card"><strong>Matières</strong><br>{{ nb_matieres }}</div>
+    <div class="card"><strong>Notes</strong><br>{{ nb_notes }}</div>
+    <div class="card"><strong>Absences</strong><br>{{ nb_absences }}</div>
+    <div class="card"><strong>Bulletins</strong><br>{{ nb_bulletins }}</div>
+</div>
+{% endblock %}
