@@ -37,8 +37,31 @@
         {% endfor %}
     </tbody>
 </table>
-<p> style="margin-top:20px;">
+<p style="margin-top:20px;">
 <a href="javascript:window.print()" class= "btn btn-primary">Imprimer le bulletin</a>
 <a href="{% url 'liste_bulletins' %}" class="btn btn-secondary">Retour</a>
 </p>
+<style>
+@media print {
+    nav, .navbar, .btn, a {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+    }
+}
+</style>
 {% endblock %}
