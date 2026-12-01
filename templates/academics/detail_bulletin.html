@@ -37,5 +37,8 @@
         {% endfor %}
     </tbody>
 </table>
-<p style="margin-top:16px;"><a href="{% url 'liste_bulletins' %}" class="btn btn-secondary">Retour</a></p>
+<p> style="margin-top:20px;">
+<a href="javascript:window.print()" class= "btn btn-primary">Imprimer le bulletin</a>
+<a href="{% url 'liste_bulletins' %}" class="btn btn-secondary">Retour</a>
+</p>
 {% endblock %}
