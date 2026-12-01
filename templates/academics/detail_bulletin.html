@@ -1,4 +1,31 @@
 {% extends "base.html" %}
+{% blok extra_css%}
+<style>
+ @media print{
+     nav, .navbar, .btn, a {
+         display: none!important;
+     }
+
+     body{
+         background: white;
+         colr: black;
+     }
+
+     table{
+         width: 100%;
+         border-collapse: collapse;
+     }
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+}
+h1, h2, h3, p {
+    margin-bottom: 10px;
+}
+ }
+ </style>
+{% endblock %}
 {% block content %}
 <h1>Détail du bulletin</h1>
 <p><strong>Élève :</strong> {{ bulletin.eleve }}</p>
