@@ -158,7 +158,11 @@
 </head>
 <body>
     <div class="nav">
-        <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+        <p style="color:red;">
+            USER = {{request.user.username}} | ROLE = {{request.user.role}}
+        </p>
+        {% if request.user.role == "admin" %}
         <a href="{% url 'liste_classes' %}">Classes</a>
         <a href="{% url 'liste_matieres' %}">Matières</a>
         <a href="{% url 'liste_enseignants' %}">Enseignants</a>
@@ -167,9 +171,25 @@
         <a href="{% url 'liste_notes' %}">Notes</a>
         <a href="{% url 'liste_absences' %}">Absences</a>
         <a href="{% url 'liste_bulletins' %}">Bulletins</a>
-         <a href="{% url 'tableau_honneur' %}">Tableau d'honneur</a>
+        <a href="{% url 'tableau_honneur' %}">Tableau d'honneur</a>
+    {% elif request.user.role == "enseignant" %}
+        <a href="{% url 'liste_matieres' %}">Matières</a>
+        <a href="{% url 'liste_eleves' %}">Élèves</a>
+        <a href="{% url 'liste_notes' %}">Notes</a>
+        <a href="{% url 'liste_absences' %}">Absences</a>
+        <a href="{% url 'liste_bulletins' %}">Bulletins</a>
+    {% elif request.user.role == "parent" %}
+        <a href="{% url 'liste_bulletins' %}">Bulletins</a>
+        <a href="{% url 'liste_absences' %}">Absences</a>
+    {% elif request.user.role == "eleve" %}
+        <a href="{% url 'liste_notes' %}">Notes</a>
+        <a href="{% url 'liste_absences' %}">Absences</a>
+        <a href="{% url 'liste_bulletins' %}">Bulletins</a>
+    {% endif %}
         <a href="{% url 'logout' %}">Déconnexion</a>
-    </div>
+</div>
+
+
 
     <div class="container">
         {% block content %}{% endblock %}
