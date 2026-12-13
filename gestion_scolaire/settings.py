@@ -8,7 +8,7 @@ DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = os.environ.get(
     'ALLOWED_HOSTS',
-    '127.0.0.1,localhost'
+    '127.0.0.1,localhost,gestion-scolaire-v2.onrender.com'
 ).split(',')
 
 GLOBAL_ACCESS_PASSWORD = os.environ.get(
