@@ -270,5 +270,12 @@ def detail_bulletin(request, pk):
     return render(request, "academics/detail_bulletin.html", {"bulletin": bulletin, "notes": notes})
 @roles_required(["admin", "enseignant"])
 def tableau_honneur(request):
-    return render(request, "academics/tableau_d'honneur.html")
     q = request.GET.get("q", "")
+    bulletins = Bulletin.objects.filter(moyenne_generale__gte=12).select_related("eleve")
+    if q:
+        bulletins = bulletins.filter(eleve__nom__icontains=q)
+    return render(request, "academics/tableau_d'honneur.html",{
+        "bulletins": bulletins,
+        "q":q,
+     })
+

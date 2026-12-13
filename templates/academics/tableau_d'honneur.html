@@ -33,17 +33,31 @@
                                     </span>
                                 </td>
                                 <td>
-                                    {% if bulletin.moyenne_generale >= 17 %}
-                                        <span class="badge bg-success">Fé</span>
+                                    {% if bulletin.moyenne_generale >= 18 %}
+                                        <span class="badge bg-success">Excellente</span>
+                                    {% elif bulletin.moyenne_generale >= 16 %}
+                                     <span class="badge bg-info text-dark">Très Bien</span>
                                     {% elif bulletin.moyenne_generale >= 14 %}
-                                        <span class="badge bg-info text-dark">Admis au tableau d’honneur</span>
+                                        <span class="badge bg-info text-dark">Bien</span>
                                     {% elif bulletin.moyenne_generale >= 12 %}
-                                        <span class="badge bg-warning text-dark">Encouragement</span>
+                                        <span class="badge bg-warning text-dark">Assaz Bien</span>
                                     {% else %}
                                         <span class="badge bg-danger">Peut mieux faire</span>
                                     {% endif %}
                                 </td>
-                                <td>{{bulletin.distinction}}</td>
+                                <td>
+                                    {% if bulletin.moyenne_generale >= 18 %}
+                                        <span class="badge bg-success">Félicitations et Encouragement du jury</span>
+                                    {% elif bulletin.moyenne_generale >= 16 %}
+                                     <span class="badge bg-info text-dark">Félicitations du jury</span>
+                                    {% elif bulletin.moyenne_generale >= 14 %}
+                                        <span class="badge bg-info text-dark">Encouragement du jury</span>
+                                    {% elif bulletin.moyenne_generale >= 12 %}
+                                        <span class="badge bg-warning text-dark">Peut Mieux Faire</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">-</span>
+                                    {% endif %}
+                                </td>
                             </tr>
                             {% endfor %}
                         </tbody>

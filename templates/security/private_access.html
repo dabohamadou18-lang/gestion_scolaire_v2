@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accès privé</title>
+    <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+</head>
+<body>
+    <h1>Accès privé</h1>
+    <p>Cette application n'est pas accessible publiquement.</p>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="password">Mot de passe d'accès</label>
+        <input type="password" name="password" id="password" required>
+        <button type="submit">Entrer</button>
+    </form>
+</body>
+</html>
